@@ -1,0 +1,2 @@
+- Learn Git branching and merging.
+- Learn how to resolve merge conflicts.
