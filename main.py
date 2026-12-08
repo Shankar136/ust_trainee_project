@@ -1,4 +1,4 @@
-"""UST Trainee Project -- Sprint 1 build"""
+"""UST Trainee Project -- production-ready CLI"""
 def greet(name):
     print(f"Welcome, {name}!")
 
