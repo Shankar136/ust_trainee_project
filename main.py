@@ -8,11 +8,13 @@ def get_batch_info():
         "trainee_count": 5,
         "start_date": "2026-11-16"
     }    
-
+def get_summary():
+    return "UST Trainee Project - Batch November 2026"
 
 def main():
     greet("Shiva")
     print(get_batch_info())
+    print(get_summary())
 
 if __name__ == "__main__":
     main()
