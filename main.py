@@ -13,7 +13,7 @@ def get_batch_info():
 
 def main():
     greet("Shiva")
-
+    print(get_batch_info())
 
 if __name__ == "__main__":
     main()
