@@ -1,4 +1,4 @@
-
+"""UST Trainee Project."""
 
 def greet(name):
     print(f"Welcome, {name}!")
