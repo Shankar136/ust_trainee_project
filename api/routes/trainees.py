@@ -53,16 +53,35 @@ def find_trainee(trainee_id: int) -> Trainee | None:
     return next((t for t in TRAINEES if t.id == trainee_id), None)
 
 
-# GET all trainees
+# GET all trainees - Filtering and Pagination
 @trainees_bp.route("", methods=["GET"])
 def list_trainees():
-    return success([t.to_dict() for t in TRAINEES])
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+
+    if page < 1 or per_page < 1:
+        return failure("page and per_page must be positive")
+
+    results = TRAINEES
+
+    if request.args.get("status") == "passing":
+        results = [t for t in results if t.score >= 60]
+
+    start = (page - 1) * per_page
+    items = results[start : start + per_page]
+
+    response, code = success([t.to_dict() for t in items])
+    body = response.get_json()
+    body.update(page=page, per_page=per_page, total=len(results))
+
+    return jsonify(body), code
 
 
-# GET one trainee
+# GET single trainee
 @trainees_bp.route("/<int:trainee_id>", methods=["GET"])
 def get_trainee(trainee_id: int):
     t = find_trainee(trainee_id)
+
     if t is None:
         return failure("trainee not found", 404)
 
@@ -90,6 +109,7 @@ def create_trainee():
 @trainees_bp.route("/<int:trainee_id>", methods=["PUT"])
 def replace_trainee(trainee_id: int):
     t = find_trainee(trainee_id)
+
     if t is None:
         return failure("trainee not found", 404)
 
@@ -109,6 +129,7 @@ def replace_trainee(trainee_id: int):
 @trainees_bp.route("/<int:trainee_id>", methods=["PATCH"])
 def update_trainee(trainee_id: int):
     t = find_trainee(trainee_id)
+
     if t is None:
         return failure("trainee not found", 404)
 
@@ -120,6 +141,7 @@ def update_trainee(trainee_id: int):
     updated = {"name": data.get("name", t.name), "score": data.get("score", t.score)}
 
     error = validate_trainee_payload(updated)
+
     if error:
         return failure(error)
 
@@ -133,6 +155,7 @@ def update_trainee(trainee_id: int):
 @trainees_bp.route("/<int:trainee_id>", methods=["DELETE"])
 def delete_trainee(trainee_id: int):
     t = find_trainee(trainee_id)
+
     if t is None:
         return failure("trainee not found", 404)
 
@@ -150,7 +173,7 @@ def delete_trainee(trainee_id: int):
 # 400: name must be a non-empty string
 # 400: score must be an integer between 0 and 100
 
-# Reflection:
+# Assignment 1 Reflection:
 # Returning an error message simplifies HTTP 400 responses.
 
 # Assignment 2 - Task 1:
@@ -165,7 +188,7 @@ def delete_trainee(trainee_id: int):
 # json.dumps(TRAINEES[0].to_dict()) works successfully.
 # Flask 3.1 supports raw dataclasses, so json.dumps was used.
 
-# Reflection:
+# Assignment 2 Reflection:
 # to_dict() can be reused in SQLAlchemy models
 # if the attributes remain the same.
 
@@ -175,6 +198,15 @@ def delete_trainee(trainee_id: int):
 # DELETE trainee 3 -> 204, empty response.
 # GET trainee 3 -> 404, trainee not found.
 
-# Reflection:
+# Assignment 3 Reflection:
 # A common find_trainee() function avoids repeated lookup code.
-# When moving to MySQL, only the lookup function needs updating.
+# It simplifies changes when moving to a database.
+
+# Assignment 4:
+# Wrong order: pagination before filtering returned total = 2.
+# Correct order: filtering before pagination should return total = 1.
+
+# Assignment 4:
+# Wrong order: pagination before filtering returned total = 2.
+# Correct order: filtering before pagination returned total = 1.
+# GET response: 200, Alice, score=92, page=1, per_page=1, total=1..
