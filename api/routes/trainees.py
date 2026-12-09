@@ -1,10 +1,30 @@
 from flask import Blueprint, request, jsonify
+from dataclasses import dataclass, field
+from datetime import datetime
 
 trainees_bp = Blueprint("trainees", __name__)
 
 
+@dataclass
+class Trainee:
+    id: int
+    name: str
+    score: int
+    joined: datetime = field(default_factory=datetime.now)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "score": self.score,
+            "joined": self.joined.isoformat(),
+        }
+
+
+TRAINEES = [Trainee(1, "Alice", 92), Trainee(2, "Bob", 55)]
+
+
 def validate_trainee_payload(data: dict | None) -> str | None:
-    """Validate trainee details."""
     if not isinstance(data, dict):
         return "request body must be valid JSON"
 
@@ -20,27 +40,65 @@ def validate_trainee_payload(data: dict | None) -> str | None:
     return None
 
 
+def success(data=None, message=None, code=200):
+    return jsonify({"status": "success", "data": data, "message": message}), code
+
+
+def failure(message, code=400):
+    return jsonify({"status": "error", "data": None, "message": message}), code
+
+
+@trainees_bp.route("", methods=["GET"])
+def list_trainees():
+    return success([t.to_dict() for t in TRAINEES])
+
+
 @trainees_bp.route("", methods=["POST"])
 def create_trainee():
     data = request.get_json(silent=True)
     error = validate_trainee_payload(data)
 
     if error:
-        return jsonify({"error": error}), 400
+        return failure(error)
 
-    return jsonify(data), 200
+    return success(data, "trainee received")
 
 
-# Task 1 results:
+# Assignment 1 - Task 1:
 # POST with body: 200, {'name': 'Alice', 'score': 92}
 # POST without body: 200, None
 
-# Task 2 results:
+# Assignment 1 - Task 2:
 # 400: request body must be valid JSON
 # 400: name and score are required fields
 # 400: name must be a non-empty string
 # 400: score must be an integer between 0 and 100
 
+# Assignment 1 Reflection:
+# Returning an error message simplifies HTTP 400 responses.
+
+# Assignment 2 - Task 1:
+# 200: {"data": {"name": "Alice", "score": 92},
+#       "message": "trainee received", "status": "success"}
+# 400: {"data": null, "message": "name and score are required fields",
+#       "status": "error"}
+
+# Assignment 2 - Task 2:
+# json.dumps(TRAINEES[0]) raises:
+# TypeError: Object of type Trainee is not JSON serializable
+# json.dumps(TRAINEES[0].to_dict()) works successfully.
+# Flask 3.1 supports raw dataclasses, so json.dumps was used.
+
 # Reflection:
-# Returning an error message instead of raising an exception
-# makes it easy to return a clear HTTP 400 response.
+# to_dict() converts model attributes into JSON-safe values.
+# The same method can be used in a SQLAlchemy model
+# if the attributes remain the same.# Assignment 2 - Task 2:
+# json.dumps(TRAINEES[0]) raises:
+# TypeError: Object of type Trainee is not JSON serializable
+# json.dumps(TRAINEES[0].to_dict()) works successfully.
+# Flask 3.1 supports raw dataclasses, so json.dumps was used.
+
+# Reflection:
+# to_dict() converts model attributes into JSON-safe values.
+# The same method can be used in a SQLAlchemy model
+# if the attributes remain the same.
