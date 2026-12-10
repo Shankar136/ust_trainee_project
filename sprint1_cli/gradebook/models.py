@@ -27,3 +27,14 @@ class TraineeRecord:
             self.grade = "C"
         else:
             self.grade = "F"
+
+    def to_dict(self) -> dict:
+        return {
+            "name": self.name,
+            "score": self.score,
+            "tags": self.tags,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "TraineeRecord":
+        return cls(data["name"], data["score"], data["tags"])
