@@ -49,3 +49,9 @@ for r in [r1, p1, missing, bad]:
 # Reflection:
 # Automatically retrying POST can create duplicate records.
 # Retries must consider the HTTP method and status code.
+# Actual results:
+# Repeated GET requests returned identical responses.
+# Both POST requests returned ID 101 because the API
+# simulates resource creation without persisting data.
+# The malformed request returned 500 instead of 400.
+# All returned status codes were classified correctly.
