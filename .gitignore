@@ -25,3 +25,6 @@ __pycache__/
 .mypy_cache/
 .coverage
 htmlcov/
+
+.working.json
+/sprint1_cli/state.json

@@ -76,3 +76,11 @@ if __name__ == "__main__":
 # Reflection:
 # Keeping validation in the gradebook package makes
 # the logic reusable, easier to maintain and test.
+# Sprint 1 Retrospective
+
+# START: Writing tests alongside each feature.
+# STOP: Leaving testing until the end.
+# CONTINUE: Making small and meaningful Git commits.
+
+# Sprint 2 Action:
+# Run tests before every Git commit.
