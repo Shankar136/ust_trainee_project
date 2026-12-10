@@ -1,13 +1,18 @@
 """Flask application factory."""
 
 from flask import Flask
+from werkzeug.utils import import_string
 
 
-def create_app(config_object=None) -> Flask:
+def create_app(config_object="config.DevelopmentConfig") -> Flask:
     app = Flask(__name__)
 
-    if config_object is not None:
-        app.config.from_object(config_object)
+    config = (
+        import_string(config_object)
+        if isinstance(config_object, str)
+        else config_object
+    )
+    app.config.from_object(config())
 
     @app.route("/", methods=["GET"])
     def index():
