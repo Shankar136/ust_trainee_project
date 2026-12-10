@@ -18,7 +18,16 @@ def create_app(config_object="config.DevelopmentConfig") -> Flask:
     def index():
         return {"message": "Application factory working"}
 
-    from api.routes.trainees import register_routes
-    register_routes(app)
+    from api.routes.trainees import trainees_bp
+
+    app.register_blueprint(
+        trainees_bp, url_prefix="/api/v1/trainees"
+    )
+
+    from api.routes.batches import batches_bp
+
+    app.register_blueprint(
+        batches_bp, url_prefix="/api/v1/batches"
+    )
 
     return app
