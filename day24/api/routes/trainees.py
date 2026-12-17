@@ -1,3 +1,4 @@
+from api.exceptions import RecordFormatError, ScoreRangeError, TraineeNotFoundError
 from flask import Blueprint, request, jsonify
 from sqlalchemy import select
 from api.extensions import db
@@ -15,15 +16,14 @@ def failure(message, code=400):
 
 
 def validate_trainee_payload(data):
-    if not isinstance(data, dict):
-        return "Invalid JSON body"
-    if "name" not in data or "score" not in data:
-        return "Name and score are required"
+    if not isinstance(data, dict) or not {"name", "score"} <= data.keys():
+        raise RecordFormatError("Invalid record")
+
     if not isinstance(data["name"], str) or not data["name"].strip():
-        return "Invalid name"
+        raise RecordFormatError("Invalid name")
+
     if type(data["score"]) is not int or not 0 <= data["score"] <= 100:
-        return "Score must be between 0 and 100"
-    return None
+        raise ScoreRangeError("Invalid score")
 
 
 @trainees_bp.get("")

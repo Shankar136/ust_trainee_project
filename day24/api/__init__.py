@@ -2,6 +2,7 @@ from flask import Flask
 from api.extensions import db
 from api.models import Trainee
 from api.routes.trainees import trainees_bp
+from api.errors import register_error_handlers
 
 
 def create_app(config="config.DevelopmentConfig"):
@@ -13,5 +14,7 @@ def create_app(config="config.DevelopmentConfig"):
     app.register_blueprint(
         trainees_bp, url_prefix="/api/v1/trainees"
     )
+
+    register_error_handlers(app)
 
     return app
