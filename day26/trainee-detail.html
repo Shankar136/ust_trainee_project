@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <title>Trainee Details</title>
+    <style>
+        body { color: black; background: white; }
+        :focus-visible { outline: 3px solid blue; }
+    </style>
+</head>
+<body>
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Trainee Portal</h1>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="trainees.html">Trainees</a> |
+            <a href="trainee-create.html">Add Trainee</a> |
+            <a href="trainee-detail.html?id=1"
+               aria-current="page">Details</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <h2>Trainee Details</h2>
+
+        <article>
+            <h3>Alice</h3>
+            <dl>
+                <dt>Email</dt>
+                <dd>alice@example.com</dd>
+
+                <dt>Score</dt>
+                <dd>90</dd>
+
+                <dt>Batch</dt>
+                <dd>Batch 1</dd>
+
+                <dt>Status</dt>
+                <dd>Passing</dd>
+            </dl>
+        </article>
+
+        <a href="trainee-edit.html">Edit Trainee</a> |
+        <a href="trainees.html">Back to List</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UST ELEVATE</p>
+    </footer>
+</body>
+</html>

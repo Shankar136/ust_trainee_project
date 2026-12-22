@@ -1,61 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="styles.css">
     <meta charset="UTF-8">
-    <title>Create Trainee</title>
+    <title>Add Trainee</title>
+    <style>
+        body { color: black; background: white; }
+        :focus-visible { outline: 3px solid blue; }
+    </style>
 </head>
 <body>
-    <h1>Add Trainee</h1>
-
-    <form action="/api/v1/trainees" method="POST">
-        <fieldset>
-            <legend>Trainee Details</legend>
-
-            <p>
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name"
-                       required minlength="2" maxlength="100">
-            </p>
-
-            <p>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-            </p>
-
-            <p>
-                <label for="score">Score:</label>
-                <input type="number" id="score" name="score"
-                       required min="0" max="100" step="1">
-            </p>
-
-            <p>
-                <label for="joined">Joined:</label>
-                <input type="date" id="joined" name="joined" required>
-            </p>
-
-            <p>
-                <label for="batch">Batch:</label>
-                <select id="batch" name="batch_id" required>
-                    <option value="1">Batch 1</option>
-                    <option value="2">Batch 2</option>
-                </select>
-            </p>
-
-            <button type="submit">Create Trainee</button>
-            <button type="button">Cancel</button>
-        </fieldset>
-    </form>
-
-    <!-- Without type="button", Cancel would submit the form. -->
-
-    <!-- Reflection:
-    An empty score triggers a required field warning.
-    A score of 200 triggers a maximum value warning.
-    Both prevent form submission.
-    -->
     <a href="#main-content">Skip to main content</a>
 
-    <main id="main-content" tabindex="-1">
+    <header>
+        <h1>Trainee Portal</h1>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="trainees.html">Trainees</a> |
+            <a href="trainee-create.html"
+               aria-current="page">Add Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="card">
+        
+        <h2>Add Trainee</h2>
+
+        <form action="/api/v1/trainees" method="POST">
+            <fieldset>
+                <legend>Trainee Details</legend>
+
+                <p>
+                    <label for="name">Name:</label>
+                    <input id="name" name="name" type="text"
+                           minlength="2" maxlength="100" required>
+                </p>
+
+                <p>
+                    <label for="email">Email:</label>
+                    <input id="email" name="email"
+                           type="email" required>
+                </p>
+
+                <p>
+                    <label for="score">Score:</label>
+                    <input id="score" name="score" type="number"
+                           min="0" max="100" step="1" required>
+                </p>
+
+                <p>
+                    <label for="joined">Joined:</label>
+                    <input id="joined" name="joined"
+                           type="date" required>
+                </p>
+
+                <p>
+                    <label for="batch">Batch:</label>
+                    <select id="batch" name="batch_id" required>
+                        <option value="1">Batch 1</option>
+                        <option value="2">Batch 2</option>
+                    </select>
+                </p>
+
+                <button type="submit">Create Trainee</button>
+                <button type="button"
+                        onclick="location.href='trainees.html'">
+                    Cancel
+                </button>
+            </fieldset>
+        </form>
     </main>
+
+    <footer>
+        <p>&copy; 2026 UST ELEVATE</p>
+    </footer>
+
+    <!-- Without an explicit type, Cancel would submit the form. -->
+
+    <!-- Reflection:
+    An empty score triggers required validation.
+    A score of 200 exceeds the maximum allowed value.
+    -->
 </body>
 </html>

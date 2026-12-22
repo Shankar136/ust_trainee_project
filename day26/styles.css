@@ -25,3 +25,45 @@ p {
 .first {
     color: orange;
 }
+nav {
+    background: #203b60;
+    padding: 12px;
+}
+
+/* Descendant: all links inside nav */
+nav a {
+    color: white;
+}
+
+/* Child: only direct children of nav */
+nav > * {
+    margin: 5px;
+}
+
+.card {
+    border: 1px solid gray;
+    padding: 20px;
+    margin: 15px;
+}
+
+/* ID: unique main landmark */
+#main-content {
+    scroll-margin-top: 16px;
+}
+
+input[required] {
+    border-left: 3px solid green;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid blue;
+    outline-offset: 2px;
+}
+
+/* Reflection:
+   Classes are reusable, while IDs identify unique elements.
+*/
