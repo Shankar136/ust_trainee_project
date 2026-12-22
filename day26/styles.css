@@ -1,0 +1,27 @@
+* {
+    box-sizing: border-box;
+}
+
+/* ID still wins because of higher specificity */
+
+#test {
+    color: red;
+}
+
+.example {
+    color: green;
+}
+
+p {
+    color: blue;
+}
+
+/* Same specificity: last rule wins */
+
+.second {
+    color: purple;
+}
+
+.first {
+    color: orange;
+}
