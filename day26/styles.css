@@ -64,6 +64,13 @@ a:hover {
     outline-offset: 2px;
 }
 
+.box {
+    box-sizing: border-box;
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    background: lightblue;
+}
 /* Reflection:
    Classes are reusable, while IDs identify unique elements.
 */
