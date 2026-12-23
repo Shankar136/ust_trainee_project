@@ -140,6 +140,9 @@ th, td {
     --font-h3: 1.25rem;
     --font-h2: 1.5rem;
     --font-h1: 2rem;
+
+    --color-secondary: hsl(168, 75%, 16%);
+    --color-overlay: rgba(15, 110, 86, 0.15);
 }
 
 h1 {
@@ -171,3 +174,26 @@ small { font-size: var(--font-small); }
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+
+nav {
+    background: linear-gradient(
+        to right,
+        var(--color-navy),
+        var(--color-secondary)
+    );
+}
+
+button {
+    color: var(--color-navy);
+    background: radial-gradient(
+        var(--color-white),
+        var(--color-overlay)
+    );
+    border: 1px solid currentColor;
+    padding: var(--space-sm) var(--space-md);
+}
+
+/* HSL makes colour adjustment easier.
+   RGBA provides transparency.
+   currentColor reuses the text colour.
+*/
