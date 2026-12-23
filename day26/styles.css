@@ -27,13 +27,13 @@ p {
     color: orange;
 }
 nav {
-    background: #203b60;
-    padding: 12px;
+    background: var(--color-navy);
+    padding: var(--space-md);
 }
 
 /* Descendant: all links inside nav */
 nav a {
-    color: white;
+    color: var(--color-white);
 }
 
 /* Child: only direct children of nav */
@@ -42,9 +42,9 @@ nav > * {
 }
 
 .card {
-    border: 1px solid gray;
-    padding: 20px;
-    margin: 15px;
+    border: 1px solid var(--color-border);
+    padding: var(--space-xl);
+    margin: var(--space-lg);
 }
 
 /* ID: unique main landmark */
@@ -117,4 +117,27 @@ th, td {
 
 .responsive-heading {
     font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+:root {
+    --color-navy: #0f6e56;
+    --color-text: #374151;
+    --color-white: #ffffff;
+    --color-border: gray;
+    --color-success: green;
+    --color-focus: blue;
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 0.75rem;
+    --space-lg: 1rem;
+    --space-xl: 1.25rem;
+}
+
+h1 {
+    color: var(--color-navy);
+}
+
+a {
+    color: var(--color-navy);
 }
