@@ -105,3 +105,16 @@ th, td {
 .gap-second {
     margin-top: 30px;
 }
+
+.unit-test {
+    font-size: 1.5rem;
+}
+
+.units-container {
+    width: min(90%, 1200px);
+    margin: auto;
+}
+
+.responsive-heading {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
