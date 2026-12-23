@@ -1,7 +1,8 @@
-* {
+*, *::before, *::after {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-
 /* ID still wins because of higher specificity */
 
 #test {
@@ -74,3 +75,33 @@ a:hover {
 /* Reflection:
    Classes are reusable, while IDs identify unique elements.
 */
+
+body {
+    font-family: Arial, sans-serif;
+    color: #374151;
+    line-height: 1.5;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 8px 12px;
+    border: 1px solid gray;
+    text-align: left;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.gap-first {
+    margin-bottom: 20px;
+}
+
+.gap-second {
+    margin-top: 30px;
+}
