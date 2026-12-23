@@ -132,6 +132,14 @@ th, td {
     --space-md: 0.75rem;
     --space-lg: 1rem;
     --space-xl: 1.25rem;
+
+    font-size: 100%;
+    --font-family: Arial, Helvetica, Verdana, sans-serif;
+    --font-small: 0.875rem;
+    --font-body: 1rem;
+    --font-h3: 1.25rem;
+    --font-h2: 1.5rem;
+    --font-h1: 2rem;
 }
 
 h1 {
@@ -140,4 +148,26 @@ h1 {
 
 a {
     color: var(--color-navy);
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+h1 { font-size: var(--font-h1); }
+h2 { font-size: var(--font-h2); }
+h3 { font-size: var(--font-h3); }
+small { font-size: var(--font-small); }
+
+.truncate {
+    max-width: 10rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
