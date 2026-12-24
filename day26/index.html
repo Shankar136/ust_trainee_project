@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <title>Trainee Portal</title>
     <style>
@@ -27,14 +28,26 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-        <h2>Welcome</h2>
-        <p>Manage trainee details and scores.</p>
-        <a href="trainees.html">View All Trainees</a>
-        <p class="gap-first">Welcome to the Trainee Portal.</p>
-        <p class="gap-second">Manage trainee records here.</p>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <section class="hero">
+    <h2>Welcome to the Trainee Portal</h2>
 
-        <section class="dashboard-cards">
+    <p>Manage trainee details, records and scores.</p>
+
+    <a href="trainees.html">View All Trainees</a>
+</section>
+
+        <div class="portal-layout">
+
+    <aside class="portal-sidebar">
+        <h2>Manage Trainees</h2>
+        <a href="trainees.html">All Trainees</a>
+        <a href="trainee-create.html">Add Trainee</a>
+        <a href="trainee-edit.html">Edit Trainee</a>
+    </aside>
+
+    <section class="dashboard-cards main-content">
+
+        
     <h2>Quick Actions</h2>
 
     <div class="card-row">
@@ -57,6 +70,7 @@
         </article>
     </div>
 </section>
+</div>  
     </main>
 
     <footer>

@@ -282,3 +282,88 @@ Old margin-based approach:
 Gap handles spacing automatically,
 including when cards wrap to the next row.
 */
+
+
+/* Assignment 3 - Sidebar and Main Content */
+
+.portal-layout {
+    display: flex;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+}
+
+.portal-sidebar {
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--space-sm);
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Assignment 4 - Centered Hero */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 40vh;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--color-navy),
+        var(--color-secondary)
+    );
+    color: var(--color-white);
+}
+
+.hero p,
+.hero a {
+    color: var(--color-white);
+}
+
+/* Fix mobile navbar overflow */
+
+.site-nav {
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    flex-wrap: wrap;
+}
+
+.portal-badge {
+    flex-shrink: 0;
+}
+
+/* Allow the sidebar and content to wrap */
+
+.portal-layout {
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.portal-sidebar {
+    max-width: 100%;
+}
+
+.main-content {
+    flex: 1 1 16rem;
+    min-width: 0;
+    padding: 0;
+}
+
+/*
+At 375px, the navigation links overflowed.
+Adding flex-wrap allows them to move to another line.
+*/
