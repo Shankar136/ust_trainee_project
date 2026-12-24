@@ -197,3 +197,52 @@ button {
    RGBA provides transparency.
    currentColor reuses the text colour.
 */
+
+/* Assignment 1 - Flexbox Navbar */
+
+.site-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+}
+
+.site-nav h1 {
+    color: var(--color-white, white);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.nav-links a {
+    margin: 0;
+}
+
+.site-nav h1 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.portal-badge {
+    width: calc(var(--space-xl) * 2);
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    font-size: 1rem;
+    border-radius: var(--space-xs);
+}
+
+/*
+Reflection:
+Flexbox makes centring easy because justify-content
+and align-items control both axes directly.
+*/
