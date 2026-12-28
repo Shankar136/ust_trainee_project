@@ -78,5 +78,26 @@
         </footer>
 
     </div>
+    <button class="floating-action" type="button"
+        onclick="document.getElementById('portal-modal').showModal()">
+    + Add Trainee
+</button>
+
+<dialog id="portal-modal" class="portal-modal"
+        aria-labelledby="modal-title">
+
+    <div class="modal-content">
+        <h2 id="modal-title">Add Trainee</h2>
+        <p>Would you like to create a new trainee record?</p>
+
+        <a href="trainee-create.html">Continue</a>
+
+        <button type="button"
+                onclick="document.getElementById('portal-modal').close()">
+            Cancel
+        </button>
+    </div>
+
+</dialog>
 </body>
 </html>
