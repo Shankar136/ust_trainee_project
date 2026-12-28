@@ -11,17 +11,22 @@
 </head>
 <body>
     <a href="#main-content">Skip to main content</a>
+    <div class="page-layout">
 
     <header>
-        <h1>Trainee Portal</h1>
-        <nav>
-            <a href="index.html">Home</a> |
-            <a href="trainees.html">Trainees</a> |
-            <a href="trainee-create.html">Add Trainee</a> |
-            <a href="trainee-detail.html?id=1"
-               aria-current="page">Details</a>
-        </nav>
-    </header>
+    <nav class="site-nav">
+        <h1>
+            <span class="portal-badge" aria-hidden="true">TP</span>
+            Trainee Portal
+        </h1>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="trainees.html">Trainees</a>
+            <a href="trainee-create.html">Add Trainee</a>
+        </div>
+    </nav>
+</header>
 
     <main id="main-content" tabindex="-1">
         <h2>Trainee Details</h2>
@@ -46,9 +51,16 @@
         <a href="trainee-edit.html">Edit Trainee</a> |
         <a href="trainees.html">Back to List</a>
     </main>
+    <aside class="portal-sidebar">
+    <h2>Manage Trainees</h2>
+    <a href="trainees.html">All Trainees</a>
+    <a href="trainee-create.html">Add Trainee</a>
+    <a href="trainee-edit.html">Edit Trainee</a>
+</aside>
 
     <footer>
         <p>&copy; 2026 UST ELEVATE</p>
     </footer>
+    </div>
 </body>
 </html>
