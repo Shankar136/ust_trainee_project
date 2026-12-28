@@ -478,3 +478,26 @@ Adding flex-wrap allows them to move to another line.
 The modal content has a higher z-index so it
 appears above the semi-transparent overlay.
 */
+
+/* Assignment 3 - Responsive Grid Layout */
+
+@media (min-width: 768px) {
+    .page-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+
+        grid-template-areas:
+            "header header"
+            "sidebar content"
+            "footer footer";
+    }
+
+    .page-layout > aside {
+        align-self: start;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+    }
+}
