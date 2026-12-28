@@ -367,3 +367,43 @@ including when cards wrap to the next row.
 At 375px, the navigation links overflowed.
 Adding flex-wrap allows them to move to another line.
 */
+
+/* Day 30 - Assignment 1: CSS Grid Layout */
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "header"
+        "content"
+        "sidebar"
+        "footer";
+
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+}
+
+.page-layout > header {
+    grid-area: header;
+}
+
+.page-layout > main {
+    grid-area: content;
+    min-width: 0;
+}
+
+.page-layout > aside {
+    grid-area: sidebar;
+}
+
+.page-layout > footer {
+    grid-area: footer;
+}
+
+/* Responsive card grid */
+
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-lg);
+}
