@@ -1,103 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="styles.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Trainee Portal</title>
-    <style>
-        body { color: black; background: white; }
-        :focus-visible { outline: 3px solid blue; }
-    </style>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
+
 <body>
+
     <a href="#main-content">Skip to main content</a>
 
-    <div class="page-layout">
+    <!-- container: responsive width and auto margins -->
+    <div class="container">
 
         <header>
-            <nav class="site-nav">
-                <h1>
-                    <span class="portal-badge" aria-hidden="true">TP</span>
-                    Trainee Portal
-                </h1>
 
-                <div class="nav-links">
-                    <a href="index.html" aria-current="page">Home</a>
-                    <a href="trainees.html">Trainees</a>
-                    <a href="trainee-create.html">Add Trainee</a>
+            <!-- d-flex: display: flex -->
+            <!-- justify-content-between: justify-content: space-between -->
+            <!-- align-items-center: align-items: center -->
+            <!-- flex-wrap: flex-wrap: wrap -->
+            <!-- gap-3: gap: 1rem; p-3: padding: 1rem -->
+
+            <nav class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-3"
+                 aria-label="Main navigation">
+
+                <!-- gap-2: gap: 0.5rem -->
+                <div class="d-flex align-items-center gap-2">
+
+                    <!-- Background, colour, padding and border-radius utilities -->
+                    <span class="bg-white text-success rounded p-2 fw-bold">
+                        TP
+                    </span>
+
+                    <!-- h3: visual heading size; mb-0: margin-bottom: 0 -->
+                    <p class="h3 text-white mb-0">Trainee Portal</p>
+
                 </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-3">
+
+                    <a href="index.html" aria-current="page">Home</a>
+
+                    <a href="trainees.html">Trainees</a>
+
+                    <a href="trainee-create.html">Add Trainee</a>
+
+                    <!-- d-none: display: none -->
+                    <!-- d-md-flex: display: flex from 768px -->
+                    <a href="trainee-edit.html" class="d-none d-md-flex">
+                        Edit Trainee
+                    </a>
+
+                </div>
+
             </nav>
+
         </header>
 
-        <main id="main-content" tabindex="-1">
+        <!-- row: display: flex; flex-wrap: wrap -->
+        <!-- g-3: gutter spacing of 1rem -->
+        <!-- mt-3: margin-top: 1rem -->
 
-            <section class="hero">
-                <h2>Welcome to the Trainee Portal</h2>
-                <p>Manage trainee details, records and scores.</p>
-                <a href="trainees.html">View All Trainees</a>
-            </section>
+        <div class="row g-3 mt-3">
 
-            <section class="dashboard-cards">
-                <h2>Quick Actions</h2>
+            <!-- col-12: width: 100% -->
+            <!-- col-md-4: width: 33.33% from 768px -->
 
-                <div class="card-row">
+            <div class="col-12 col-md-4">
 
-                    <article class="dashboard-card">
-                        <h3>View Trainees</h3>
-                        <p>Browse all trainee records.</p>
-                        <a href="trainees.html">View Trainees</a>
-                    </article>
+                <!-- w-100: width: 100% -->
+                <!-- border: 1px solid border -->
+                <!-- p-3: padding: 1rem -->
+                <!-- rounded-3: border-radius: 8px -->
 
-                    <article class="dashboard-card">
-                        <h3>Add Trainee</h3>
-                        <p>Create a new trainee record.</p>
-                        <a href="trainee-create.html">Add Trainee</a>
-                    </article>
+                <aside class="sidebar w-100 border p-3 rounded-3">
 
-                    <article class="dashboard-card">
-                        <h3>Trainee Details</h3>
-                        <p>View individual trainee information.</p>
-                        <a href="trainee-detail.html">View Details</a>
-                    </article>
+                    <!-- text-uppercase: text-transform: uppercase -->
 
-                </div>
-            </section>
+                    <h2 class="text-uppercase">Manage Trainees</h2>
 
-        </main>
+                    <!-- list-unstyled: list-style: none; padding-left: 0 -->
 
-        <aside class="portal-sidebar">
-            <h2>Manage Trainees</h2>
-            <a href="trainees.html">All Trainees</a>
-            <a href="trainee-create.html">Add Trainee</a>
-            <a href="trainee-edit.html">Edit Trainee</a>
-        </aside>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="trainees.html">All Trainees</a>
+                        </li>
+                        <li>
+                            <a href="trainee-create.html">Add Trainee</a>
+                        </li>
+                        <li>
+                            <a href="trainee-edit.html">Edit Trainee</a>
+                        </li>
+                    </ul>
+
+                </aside>
+
+            </div>
+
+            <!-- col-md-8: width: 66.67% from 768px -->
+
+            <div class="col-12 col-md-8">
+
+                <main id="main-content" tabindex="-1">
+
+                    <!-- text-center: text-align: center -->
+                    <!-- mb-3: margin-bottom: 1rem -->
+                    <!-- min-vh-100: min-height: 100vh -->
+
+                    <section class="hero text-center mb-3 min-vh-100">
+
+                        <div class="row w-100">
+
+                            <!-- offset-md-2: margin-left: 16.67% -->
+
+                            <div class="col-12 col-md-8 offset-md-2">
+
+                                <!-- display-5: large heading typography -->
+
+                                <h1 class="display-5">
+                                    Welcome to the Trainee Portal
+                                </h1>
+
+                                <!-- lead: larger and lighter paragraph text -->
+
+                                <p class="lead">
+                                    Manage trainee details, records and scores.
+                                </p>
+
+                                <!-- w-100: width: 100% -->
+                                <!-- my-3: vertical margin of 1rem -->
+
+                                <img src="portal-image.jpg"
+                                     class="w-100 rounded-3 my-3"
+                                     alt="Laptop">
+
+                                <a href="trainees.html">
+                                    View All Trainees
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Colour, border, padding and margin utilities -->
+
+                    <div class="text-success border border-success p-3 my-3 rounded">
+                        You can manage trainee records using the quick actions below.
+                    </div>
+
+                    <section class="quick-actions">
+
+                        <div class="d-flex align-items-center">
+
+                            <h2>Quick Actions</h2>
+
+                            <!-- ms-auto: margin-left: auto in LTR -->
+
+                            <a href="trainee-create.html" class="ms-auto">
+                                Add Trainee
+                            </a>
+
+                        </div>
+
+                        <div class="card-row">
+
+                            <!-- p-3 replaces custom card padding -->
+
+                            <article class="card p-3">
+
+                                <h3>View Trainees</h3>
+
+                                <!-- text-primary replaces blue text colour -->
+
+                                <p class="text-primary">
+                                    Browse all trainee records.
+                                </p>
+
+                                <a href="trainees.html">View Trainees</a>
+
+                            </article>
+
+                            <article class="card p-3">
+
+                                <h3>Add Trainee</h3>
+
+                                <p class="text-primary">
+                                    Create a new trainee record.
+                                </p>
+
+                                <a href="trainee-create.html">Add Trainee</a>
+
+                            </article>
+
+                            <article class="card p-3">
+
+                                <h3>Trainee Details</h3>
+
+                                <p class="text-primary">
+                                    View individual trainee information.
+                                </p>
+
+                                <a href="trainee-detail.html">View Details</a>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                </main>
+
+            </div>
+
+        </div>
 
         <footer>
             <p>&copy; 2026 UST ELEVATE</p>
         </footer>
 
     </div>
-    <button class="floating-action" type="button"
-        onclick="document.getElementById('portal-modal').showModal()">
-    + Add Trainee
-</button>
 
-<dialog id="portal-modal" class="portal-modal"
-        aria-labelledby="modal-title">
+    <!-- position-fixed: position: fixed -->
+    <!-- bottom-0: bottom: 0; end-0: right: 0 in LTR -->
+    <!-- m-3: margin: 1rem; z-3: z-index: 3 -->
 
-    <div class="modal-content">
-        <h2 id="modal-title">Add Trainee</h2>
-        <p>Would you like to create a new trainee record?</p>
+    <button type="button"
+            class="fab position-fixed bottom-0 end-0 m-3 bg-success text-white border-0 rounded-3 p-3 z-3"
+            onclick="document.getElementById('addDialog').showModal()">
+        + Add Trainee
+    </button>
 
-        <a href="trainee-create.html">Continue</a>
+    <dialog id="addDialog" aria-labelledby="dialog-title">
 
-        <button type="button"
-                onclick="document.getElementById('portal-modal').close()">
-            Cancel
-        </button>
-    </div>
+        <div class="modal-content">
 
-</dialog>
+            <h2 id="dialog-title">Add Trainee</h2>
+
+            <p>Would you like to create a new trainee record?</p>
+
+            <a href="trainee-create.html">Continue</a>
+
+            <button type="button"
+                    onclick="document.getElementById('addDialog').close()">
+                Cancel
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!--
+    Assignment 1 Reflection:
+    Bootstrap Grid replaces manual responsive layout rules.
+    The offset centres the column without empty elements.
+
+    Assignment 2 Reflection:
+    Heading utilities change visual appearance without
+    changing semantic heading structure.
+
+    Assignment 3 Reflection:
+    Bootstrap utilities reduce custom CSS, but multiple
+    utility classes can make HTML longer.
+
+    Assignment 4 Reflection:
+    Bootstrap Flexbox utilities apply the same CSS
+    properties as hand-written Flexbox rules.
+    Responsive display utilities control visibility
+    at different screen sizes.
+    -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
