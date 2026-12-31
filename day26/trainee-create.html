@@ -1,99 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="styles.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Add Trainee</title>
-    <style>
-        body { color: black; background: white; }
-        :focus-visible { outline: 3px solid blue; }
-    </style>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
+
 <body>
+
     <a href="#main-content">Skip to main content</a>
-    <div class="page-layout">
 
-    <header>
-    <nav class="site-nav">
-        <h1>
-            <span class="portal-badge" aria-hidden="true">TP</span>
-            Trainee Portal
-        </h1>
+    <div class="container">
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="trainees.html">Trainees</a>
-            <a href="trainee-create.html">Add Trainee</a>
-        </div>
-    </nav>
-</header>
+        <header>
 
-    <main id="main-content" tabindex="-1" class="card">
-        
-        <h2>Add Trainee</h2>
+            <nav class="navbar navbar-expand-lg navbar-dark p-3"
+                 data-bs-theme="dark"
+                 aria-label="Main navigation">
 
-        <form action="/api/v1/trainees" method="POST">
-            <fieldset>
-                <legend>Trainee Details</legend>
+                <div class="container-fluid">
 
-                <p>
-                    <label for="name">Name:</label>
-                    <input id="name" name="name" type="text"
-                           minlength="2" maxlength="100" required>
-                </p>
+                    <a class="navbar-brand d-flex align-items-center gap-2"
+                       href="index.html">
 
-                <p>
-                    <label for="email">Email:</label>
-                    <input id="email" name="email"
-                           type="email" required>
-                </p>
+                        <span class="bg-white text-success rounded p-2 fw-bold">
+                            TP
+                        </span>
 
-                <p>
-                    <label for="score">Score:</label>
-                    <input id="score" name="score" type="number"
-                           min="0" max="100" step="1" required>
-                </p>
+                        <span class="h3 mb-0">Trainee Portal</span>
 
-                <p>
-                    <label for="joined">Joined:</label>
-                    <input id="joined" name="joined"
-                           type="date" required>
-                </p>
+                    </a>
 
-                <p>
-                    <label for="batch">Batch:</label>
-                    <select id="batch" name="batch_id" required>
-                        <option value="1">Batch 1</option>
-                        <option value="2">Batch 2</option>
-                    </select>
-                </p>
+                    <button class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#portalNav"
+                            aria-controls="portalNav"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
 
-                <button type="submit">Create Trainee</button>
-                <button type="button"
-                        onclick="location.href='trainees.html'">
-                    Cancel
-                </button>
-            </fieldset>
-        </form>
-    </main>
-    <aside class="portal-sidebar">
-    <h2>Manage Trainees</h2>
-    <a href="trainees.html">All Trainees</a>
-    <a href="trainee-create.html">Add Trainee</a>
-    <a href="trainee-edit.html">Edit Trainee</a>
-</aside>
+                        <span class="navbar-toggler-icon"></span>
 
-    <footer>
-        <p>&copy; 2026 UST ELEVATE</p>
-    </footer>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="portalNav">
+
+                        <ul class="navbar-nav ms-auto">
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="trainees.html">Trainees</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link active"
+                                   href="trainee-create.html"
+                                   aria-current="page">Add Trainee</a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </nav>
+
+        </header>
+
+        <main id="main-content" tabindex="-1" class="my-4">
+
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-8">
+
+                    <h1 class="mb-4">Add Trainee</h1>
+
+                    <!-- Success alert appears after simulated submission -->
+                    <div id="successArea"></div>
+
+                    <form id="createForm" class="border rounded-3 p-4">
+
+                        <fieldset>
+
+                            <legend class="mb-3">Trainee Details</legend>
+
+                            <!-- Name -->
+
+                            <div class="mb-3">
+
+                                <label for="name" class="form-label">
+                                    Name
+                                </label>
+
+                                <input type="text"
+                                       id="name"
+                                       name="name"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <!-- Email -->
+
+                            <div class="mb-3">
+
+                                <label for="email" class="form-label">
+                                    Email
+                                </label>
+
+                                <input type="email"
+                                       id="email"
+                                       name="email"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <!--
+                            Simulated server validation:
+                            is-invalid displays the score error.
+                            -->
+
+                            <div class="mb-3">
+
+                                <label for="score" class="form-label">
+                                    Score
+                                </label>
+
+                                <input type="number"
+                                       id="score"
+                                       name="score"
+                                       class="form-control is-invalid"
+                                       min="0"
+                                       max="100"
+                                       value="120"
+                                       required
+                                       aria-invalid="true"
+                                       aria-describedby="scoreError">
+
+                                <div class="invalid-feedback" id="scoreError">
+                                    Score must be between 0 and 100.
+                                </div>
+
+                                <div class="valid-feedback">
+                                    Valid score.
+                                </div>
+
+                            </div>
+
+                            <!-- Joined Date -->
+
+                            <div class="mb-3">
+
+                                <label for="joined" class="form-label">
+                                    Joined Date
+                                </label>
+
+                                <input type="date"
+                                       id="joined"
+                                       name="joined"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <!-- Batch Selection -->
+
+                            <div class="mb-3">
+
+                                <label for="batch" class="form-label">
+                                    Batch
+                                </label>
+
+                                <select id="batch"
+                                        name="batch"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">Select Batch</option>
+                                    <option value="1">Batch 1</option>
+                                    <option value="2">Batch 2</option>
+                                    <option value="3">Batch 3</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Additional form-check demonstration -->
+
+                            <div class="form-check mb-4">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       id="confirmDetails"
+                                       required>
+
+                                <label class="form-check-label"
+                                       for="confirmDetails">
+                                    I confirm the trainee details are correct.
+                                </label>
+
+                            </div>
+
+                            <button type="submit" class="btn btn-success">
+                                Create Trainee
+                            </button>
+
+                            <a href="trainees.html"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+
+                        </fieldset>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer class="mt-4">
+
+            <p>&copy; 2026 UST ELEVATE</p>
+
+        </footer>
+
     </div>
 
-    <!-- Without an explicit type, Cancel would submit the form. -->
-
-    <!-- Reflection:
-    An empty score triggers required validation.
-    A score of 200 exceeds the maximum allowed value.
+    <!--
+    Reflection:
+    All form labels remain associated with their inputs.
+    Required attributes, input types, fieldset and legend
+    remain available for accessibility.
+    Bootstrap improves visual presentation and feedback
+    without replacing semantic HTML.
     -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        const score = document.getElementById("score");
+        const form = document.getElementById("createForm");
+
+        score.addEventListener("input", function () {
+
+            if (score.checkValidity()) {
+
+                score.classList.remove("is-invalid");
+                score.classList.add("is-valid");
+                score.setAttribute("aria-invalid", "false");
+
+            } else {
+
+                score.classList.remove("is-valid");
+                score.classList.add("is-invalid");
+                score.setAttribute("aria-invalid", "true");
+
+            }
+
+        });
+
+        form.addEventListener("submit", function (event) {
+
+            // Simulated successful submission; no API request yet.
+            event.preventDefault();
+
+            document.getElementById("successArea").innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show"
+                     role="alert">
+
+                    Trainee created successfully.
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+            `;
+
+            document.getElementById("successArea").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+    </script>
+
 </body>
 </html>
